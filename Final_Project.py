@@ -52,3 +52,26 @@ def draw_art():
 def save_artwork():
     pygame.image.save(screen, "my_moodify_artwork.png")
     print("Artwork saved!")
+
+# Start artwork
+create_art(current_mood)
+
+# Main loop
+running = True
+
+while running:
+    draw_art()
+    pygame.display.update()
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:
+                create_art(current_mood)
+
+            elif event.button == 3:
+                save_artwork()
+
+pygame.quit()
