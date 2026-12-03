@@ -36,3 +36,19 @@ def create_art(mood):
         shape = random.choice(["circle", "square"])
 
         shapes.append((x, y, size, color, shape))
+
+# Draw artwork
+def draw_art():
+    screen.fill(moods[current_mood][0])
+
+    for x, y, size, color, shape in shapes:
+        if shape == "circle":
+            pygame.draw.circle(screen, color, (x, y), size)
+        else:
+            pygame.draw.rect(screen, color, (x, y, size, size))
+
+
+# Save artwork
+def save_artwork():
+    pygame.image.save(screen, "my_moodify_artwork.png")
+    print("Artwork saved!")
