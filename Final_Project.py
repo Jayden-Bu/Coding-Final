@@ -10,3 +10,29 @@ HEIGHT = 650
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Moodify - Digital Art Generator")
+
+# Mood colors
+moods = {
+    "Happy": ["#FFD166", "#FF9F68", "#F76C8A", "#FFF0A5"],
+    "Sad": ["#7895CB", "#A0BFE0", "#B9D7EA", "#DDE6ED"],
+    "Calm": ["#A8D5BA", "#C1E1C1", "#E2F0CB", "#B5CDA5"],
+    "Excited": ["#FF595E", "#FFCA3A", "#FF924C", "#C77DFF"]
+}
+
+current_mood = "Happy"
+shapes = []
+
+# Create artwork
+def create_art(mood):
+    global shapes
+    shapes = []
+
+    for i in range(55):
+        x = random.randint(40, WIDTH - 40)
+        y = random.randint(150, HEIGHT - 40)
+        size = random.randint(15, 65)
+
+        color = random.choice(moods[mood])
+        shape = random.choice(["circle", "square"])
+
+        shapes.append((x, y, size, color, shape))
